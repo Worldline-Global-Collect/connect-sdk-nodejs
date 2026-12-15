@@ -1,10 +1,9 @@
-import * as dateformat from "dateformat";
 import { IncomingHttpHeaders } from "http";
 import { Header, SdkContext } from "../model";
 import { ShoppingCartExtension } from "../model/domain";
 
 export function date(): string {
-  return dateformat("GMT:ddd, dd mmm yyyy HH:MM:ss") + " GMT";
+  return new Date().toUTCString();
 }
 
 interface ServerMetaInfo {
@@ -18,7 +17,7 @@ interface ServerMetaInfo {
 export function serverMetaInfo(sdkContext: SdkContext): Header {
   const info: ServerMetaInfo = {
     sdkCreator: "Worldline",
-    sdkIdentifier: "NodejsServerSDK/v8.4.0",
+    sdkIdentifier: "NodejsServerSDK/v9.0.0",
     platformIdentifier: `${process.env["OS"]} Node.js/${process.versions.node}`,
     integrator: sdkContext.getIntegrator()
   };

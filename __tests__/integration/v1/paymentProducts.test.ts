@@ -1,6 +1,4 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
-import each from "jest-each";
+import { describe, expect, test } from "vitest";
 import { assertSuccess } from "../../../src";
 import client, { config } from "../init";
 
@@ -25,7 +23,7 @@ describe("paymentProducts", () => {
 });
 
 describe("paymentProduct", () => {
-  each([809]).test("with id %d retrieved successfully", async id => {
+  test.each([809])("with id %d retrieved successfully", async id => {
     const query = {
       countryCode: "NL",
       currencyCode: "EUR"

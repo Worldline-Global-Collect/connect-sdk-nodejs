@@ -7,7 +7,7 @@ import { json } from "../../utils/communicator";
 import { PaymentContext, SdkContext, SdkResponse } from "../../model";
 import { CreateHostedMandateManagementRequest, CreateHostedMandateManagementResponse, ErrorResponse } from "../model/domain";
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const requestSchema = require("../../../schemas/v1/CreateHostedMandateManagementRequest.json");
 
 export function create(

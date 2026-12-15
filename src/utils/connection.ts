@@ -1,10 +1,10 @@
 import * as http from "http";
 import * as https from "https";
-import * as uuid from "uuid";
-import * as FormData from "form-data";
+import { randomUUID } from "crypto";
+import FormData from "form-data";
 import * as obfuscate from "../utils/obfuscate";
 import * as headers from "../utils/headers";
-import { Logger, MultipartFormDataObject, SdkContext } from "../model";
+import { ConnectionOptions, Logger, MultipartFormDataObject, ProxyConfiguration, SdkContext } from "../model";
 
 export type ConnectionCallback = (e: Error | null, res: http.IncomingMessage | null) => void;
 
@@ -44,7 +44,7 @@ function handleError(error: Error, context: SdkContext, logger: Logger, uuidStri
 
 export function sendJSON(options: https.RequestOptions, postData: object | undefined | null, context: SdkContext, cb: ConnectionCallback): void {
   const logger = context.getLogger();
-  const uuidString = uuid.v4();
+  const uuidString = randomUUID();
   if (context.isLoggingEnabled()) {
     // headers: case insensitive, body: case sensitive
     const obfuscatedHeaders = obfuscate.getObfuscated(options.headers, context, true);
@@ -69,7 +69,7 @@ export function sendJSON(options: https.RequestOptions, postData: object | undef
 
 export function sendMultipart(options: https.RequestOptions, postData: MultipartFormDataObject, boundary: string, context: SdkContext, cb: ConnectionCallback): void {
   const logger = context.getLogger();
-  const uuidString = uuid.v4();
+  const uuidString = randomUUID();
   if (context.isLoggingEnabled()) {
     // headers: case insensitive
     const obfuscatedHeaders = obfuscate.getObfuscated(options.headers, context, true);
@@ -118,4 +118,33 @@ export function sendMultipart(options: https.RequestOptions, postData: Multipart
     }
   }
   form.pipe(req);
+}
+
+function getAbsolutePath(options: https.RequestOptions): string {
+  let path = `${options.protocol}//${options.host}`;
+  if (options.port) {
+    path += `:${options.port}`;
+  }
+  path += options.path ?? "";
+  return path;
+}
+
+export function applyProxyConfiguration(options: https.RequestOptions, proxy?: ProxyConfiguration): void {
+  if (proxy) {
+    options.path = getAbsolutePath(options);
+    options.host = proxy.host;
+    options.protocol = (proxy.scheme ?? "http") + ":";
+    options.port = proxy.port ?? 3128;
+
+    if (proxy.credentials) {
+      options.headers = options.headers ?? {};
+      options.headers["Proxy-Authorization"] = "Basic " + Buffer.from(proxy.credentials).toString("base64");
+    }
+  }
+}
+
+export function applyConnectionOptions(options: https.RequestOptions, connectionOptions?: ConnectionOptions): void {
+  if (connectionOptions?.agent) {
+    options.agent = connectionOptions.agent;
+  }
 }

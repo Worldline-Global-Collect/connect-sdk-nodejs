@@ -1,11 +1,8 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
-import * as _ from "lodash";
 import { IncomingMessage } from "http";
 import { RequestOptions } from "https";
-import * as uuid from "uuid";
+import { randomUUID } from "crypto";
 import * as headers from "../utils/headers";
-import { sendJSON, sendMultipart } from "../utils/connection";
+import { applyConnectionOptions, applyProxyConfiguration, sendJSON, sendMultipart } from "../utils/connection";
 import { Header, JsonRequest, MultipartFormDataRequest, PaymentContext, SdkContext, SdkRequest, SdkResponse, SdkResponseError } from "../model";
 
 async function prepareRequest(request: SdkRequest, sdkContext: SdkContext, options: RequestOptions, contentType: string): Promise<void> {
@@ -35,7 +32,7 @@ async function prepareRequest(request: SdkRequest, sdkContext: SdkContext, optio
   options.headers["Content-Type"] = contentType;
   if (request.paymentContext?.extraHeaders) {
     for (const header of request.paymentContext.extraHeaders) {
-      options.headers[header.key] = _.trim(header.value.replace(/\r?\n[\\s&&[^\r\n]]*/g, " "));
+      options.headers[header.key] = header.value.replace(/\r?\n[\\s&&[^\r\n]]*/g, " ").trim();
       extraHeaders.push(header);
     }
   }
@@ -57,24 +54,10 @@ async function prepareRequest(request: SdkRequest, sdkContext: SdkContext, optio
   extraHeaders.push(serverMetaInfo);
 
   const authorization = await sdkContext.getAuthenticator().getAuthorization(request.method, contentType, date, extraHeaders, options.path);
-  options.headers.Authorization = authorization;
+  options.headers["Authorization"] = authorization;
 
-  const proxy = sdkContext.getProxy();
-  if (proxy) {
-    options.path = `${options.protocol}//${options.host}:${options.port}${options.path}`;
-    options.host = proxy.host;
-    options.protocol = (proxy.scheme ?? "http") + ":";
-    options.port = proxy.port ?? 3128;
-
-    if (proxy.credentials) {
-      options.headers["Proxy-Authorization"] = "Basic " + Buffer.from(proxy.credentials).toString("base64");
-    }
-  }
-
-  const connectionOptions = sdkContext.getConnectionOptions();
-  if (connectionOptions?.agent) {
-    options.agent = connectionOptions.agent;
-  }
+  applyProxyConfiguration(options, sdkContext.getProxy());
+  applyConnectionOptions(options, sdkContext.getConnectionOptions());
 }
 
 function handleResponse(
@@ -158,7 +141,7 @@ export async function json(request: JsonRequest, sdkContext: SdkContext): Promis
 
 export async function multipart(request: MultipartFormDataRequest, sdkContext: SdkContext): Promise<SdkResponse<unknown, unknown>> {
   const options = createOptions(sdkContext);
-  const boundary = uuid.v4();
+  const boundary = randomUUID();
   await prepareRequest(request, sdkContext, options, "multipart/form-data; boundary=" + boundary);
   return new Promise((resolve, reject) => {
     sendMultipart(options, request.body, boundary, sdkContext, (error, response) => {

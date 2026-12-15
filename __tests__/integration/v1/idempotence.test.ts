@@ -1,6 +1,5 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
-import * as uuid from "uuid";
+import { randomUUID } from "crypto";
+import { describe, expect, test } from "vitest";
 import { PaymentContext, SdkResponse } from "../../../src/model";
 import { CreatePaymentResponse, CreatePaymentResult, PaymentErrorResponse } from "../../../src/v1/model/domain";
 import client, { config } from "../init";
@@ -32,7 +31,7 @@ describe("Idempotence", () => {
       }
     };
 
-    const idempotenceKey = uuid.v4();
+    const idempotenceKey = randomUUID();
     const paymentContext: PaymentContext = {
       idempotence: {
         key: idempotenceKey

@@ -1,4 +1,5 @@
-import * as uuid from "uuid";
+import { randomUUID } from "crypto";
+import { describe, expect, test } from "vitest";
 import { assertSuccess } from "../../src";
 import { SdkApiError, SdkBinaryResponse, SdkResponse } from "../../src/model";
 import { ErrorResponse, TestConnection } from "../../src/v1/model/domain";
@@ -30,12 +31,12 @@ describe("assertSuccess", () => {
         status: 500,
         isSuccess: false,
         body: {
-          errorId: uuid.v4()
+          errorId: randomUUID()
         }
       };
       try {
         assertSuccess(response);
-        fail("expected an error");
+        expect.fail("expected an error");
       } catch (e) {
         const error = e as SdkApiError<ErrorResponse>;
         expect(error.message).toBe("the Worldline Global Collect platform returned an error response");
@@ -71,12 +72,12 @@ describe("assertSuccess", () => {
         status: 500,
         isSuccess: false,
         body: {
-          errorId: uuid.v4()
+          errorId: randomUUID()
         }
       };
       try {
         assertSuccess(response);
-        fail("expected an error");
+        expect.fail("expected an error");
       } catch (e) {
         const error = e as SdkApiError<ErrorResponse>;
         expect(error.message).toBe("the Worldline Global Collect platform returned an error response");

@@ -2,8 +2,6 @@
  * This file was auto-generated from the API references found at
  * https://apireference.connect.worldline-solutions.com/
  */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 import { ApiVersionMismatchError, RequestHeaders, SignatureValidator } from "../../model/webhooks/types";
 import { newSignatureValidator } from "../../webhooks/validation";
 import { WebhooksEvent } from "../model/domain";

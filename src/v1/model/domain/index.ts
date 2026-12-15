@@ -45,7 +45,7 @@ export interface AbstractCardPaymentMethodSpecificInput extends AbstractPaymentM
   unscheduledCardOnFileSequenceIndicator?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface AbstractCashPaymentMethodSpecificInput extends AbstractPaymentMethodSpecificInput {}
 
 export interface AbstractEInvoicePaymentMethodSpecificInput extends AbstractPaymentMethodSpecificInput {
@@ -83,7 +83,7 @@ export interface AbstractPaymentMethodSpecificOutput {
   paymentProductId?: number | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface AbstractPayoutMethodSpecificInput {}
 
 export interface AbstractRedirectPaymentMethodSpecificInput extends AbstractPaymentMethodSpecificInput {
@@ -94,7 +94,7 @@ export interface AbstractRedirectPaymentMethodSpecificInput extends AbstractPaym
   tokenize?: boolean | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface AbstractRedirectPaymentProduct4101SpecificInput {}
 
 export interface AbstractRedirectPaymentProduct838SpecificInput {
@@ -106,7 +106,7 @@ export interface AbstractRedirectPaymentProduct840SpecificInput {
   addressSelectionAtPayPal?: boolean | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface AbstractSepaDirectDebitPaymentMethodSpecificInput extends AbstractPaymentMethodSpecificInput {}
 
 export interface AbstractSepaDirectDebitPaymentProduct771SpecificInput {
@@ -282,14 +282,14 @@ export interface ApprovePaymentCardPaymentMethodSpecificOutput {
   voidResponseId?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ApprovePaymentDirectDebitPaymentMethodSpecificInput extends ApprovePaymentPaymentMethodSpecificInput {}
 
 export interface ApprovePaymentMobilePaymentMethodSpecificOutput {
   voidResponseId?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ApprovePaymentNonSepaDirectDebitPaymentMethodSpecificInput extends ApprovePaymentDirectDebitPaymentMethodSpecificInput {}
 
 export interface ApprovePaymentPaymentMethodSpecificInput {
@@ -304,7 +304,7 @@ export interface ApprovePaymentRequest {
   sepaDirectDebitPaymentMethodSpecificInput?: ApprovePaymentSepaDirectDebitPaymentMethodSpecificInput | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ApprovePaymentSepaDirectDebitPaymentMethodSpecificInput extends ApprovePaymentDirectDebitPaymentMethodSpecificInput {}
 
 export interface ApprovePayoutRequest {
@@ -315,10 +315,10 @@ export interface ApproveRefundRequest {
   amount?: number | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ApproveTokenRequest extends MandateApproval {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface AuthenticationIndicator extends AbstractIndicator {}
 
 export interface AutomaticReloadBillingDetails extends BaseBillingDetails {
@@ -360,7 +360,7 @@ export interface BankDetails {
   bankAccountIban?: BankAccountIban | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface BankDetailsRequest extends BankDetails {}
 
 export interface BankDetailsResponse {
@@ -376,10 +376,10 @@ export interface BankRefundMethodSpecificInput {
   countryCode?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface BankTransferPaymentMethodSpecificInput extends AbstractBankTransferPaymentMethodSpecificInput {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface BankTransferPaymentMethodSpecificInputBase extends AbstractBankTransferPaymentMethodSpecificInput {}
 
 export interface BankTransferPaymentMethodSpecificOutput extends AbstractPaymentMethodSpecificOutput {
@@ -480,7 +480,7 @@ export interface CapturePaymentShipping {
   trackingNumber?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CaptureResponse extends Capture {}
 
 export interface CaptureStatusOutput {
@@ -585,14 +585,14 @@ export interface CashPaymentMethodSpecificInput extends AbstractCashPaymentMetho
   paymentProduct1526SpecificInput?: CashPaymentProduct1526SpecificInput | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentMethodSpecificInputBase extends AbstractCashPaymentMethodSpecificInput {}
 
 export interface CashPaymentMethodSpecificOutput extends AbstractPaymentMethodSpecificOutput {
   fraudResults?: FraudResults | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1502SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
 /**
@@ -605,31 +605,31 @@ export interface CashPaymentProduct1503SpecificInput {
   returnUrl?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1504SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1506SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1508SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1521SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1522SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1523SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1524SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1525SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CashPaymentProduct1526SpecificInput extends CashPaymentProductWithRedirectSpecificInputBase {}
 
 export interface CashPaymentProductWithRedirectSpecificInputBase {
@@ -642,7 +642,7 @@ export interface ClickToPayConfiguration {
   visa?: ClickToPayConfigurationVisa | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ClickToPayConfigurationMastercard extends ClickToPaySchemeConfigurationBase {}
 
 export interface ClickToPayConfigurationVisa extends ClickToPaySchemeConfigurationBase {
@@ -679,7 +679,7 @@ export interface CompletePaymentRequest {
   order?: Order | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CompletePaymentResponse extends CreatePaymentResult {}
 
 export interface ContactDetails extends ContactDetailsBase {
@@ -698,7 +698,7 @@ export interface ContactDetailsRiskAssessment {
   emailAddress?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ContactDetailsToken extends ContactDetailsBase {}
 
 export interface ConvertAmount {
@@ -756,7 +756,7 @@ export interface CreateMandateBase {
   uniqueMandateReference?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CreateMandateRequest extends CreateMandateWithReturnUrl {}
 
 export interface CreateMandateResponse {
@@ -792,7 +792,7 @@ export interface CreatePaymentRequest {
   sepaDirectDebitPaymentMethodSpecificInput?: SepaDirectDebitPaymentMethodSpecificInput | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface CreatePaymentResponse extends CreatePaymentResult {}
 
 export interface CreatePaymentResult {
@@ -1101,7 +1101,7 @@ export interface DisputeReference {
   providerReference?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface DisputeResponse extends Dispute {}
 
 export interface DisputeStatusOutput {
@@ -1120,7 +1120,7 @@ export interface EInvoicePaymentMethodSpecificInput extends AbstractEInvoicePaym
   paymentProduct9000SpecificInput?: EInvoicePaymentProduct9000SpecificInput | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface EInvoicePaymentMethodSpecificInputBase extends AbstractEInvoicePaymentMethodSpecificInput {}
 
 export interface EInvoicePaymentMethodSpecificOutput extends AbstractPaymentMethodSpecificOutput {
@@ -1137,7 +1137,7 @@ export interface EInvoicePaymentProduct9000SpecificOutput {
   installmentId?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface EmptyValidator {}
 
 export interface ErrorResponse {
@@ -1620,7 +1620,7 @@ export interface MandatePersonalName {
   surname?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface MandateRedirectData extends RedirectDataBase {}
 
 export interface MandateResponse {
@@ -2135,7 +2135,7 @@ export interface PaymentProductGroup {
   id?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface PaymentProductGroupResponse extends PaymentProductGroup {}
 
 export interface PaymentProductGroups {
@@ -2146,7 +2146,7 @@ export interface PaymentProductNetworksResponse {
   networks?: string[] | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface PaymentProductResponse extends PaymentProduct {}
 
 export interface PaymentProducts {
@@ -2165,7 +2165,7 @@ export interface PaymentReferences {
   referenceOrigPayment?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface PaymentResponse extends Payment {}
 
 export interface PaymentStatusOutput extends OrderStatusOutput {
@@ -2210,7 +2210,7 @@ export interface PayoutReferences {
   merchantReference?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface PayoutResponse extends PayoutResult {}
 
 export interface PayoutResult extends AbstractOrderStatus {
@@ -2250,10 +2250,10 @@ export interface PersonalNameBase {
   surnamePrefix?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface PersonalNameRiskAssessment extends PersonalNameBase {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface PersonalNameToken extends PersonalNameBase {}
 
 export interface ProtectionEligibility {
@@ -2266,7 +2266,7 @@ export interface RangeValidator {
   minValue?: number | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface RecurringBillingDetails extends BaseBillingDetails {}
 
 export interface RecurringPaymentsData {
@@ -2277,7 +2277,7 @@ export interface RecurringPaymentsData {
   trialInformation?: TrialInformation | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface RedirectData extends RedirectDataBase {}
 
 export interface RedirectDataBase {
@@ -2338,10 +2338,10 @@ export interface RedirectPaymentProduct809SpecificInput {
   issuerId?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface RedirectPaymentProduct838SpecificInput extends AbstractRedirectPaymentProduct838SpecificInput {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface RedirectPaymentProduct838SpecificInputBase extends AbstractRedirectPaymentProduct838SpecificInput {}
 
 export interface RedirectPaymentProduct840SpecificInput extends AbstractRedirectPaymentProduct840SpecificInput {
@@ -2352,7 +2352,7 @@ export interface RedirectPaymentProduct840SpecificInput extends AbstractRedirect
   isShortcut?: boolean | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface RedirectPaymentProduct840SpecificInputBase extends AbstractRedirectPaymentProduct840SpecificInput {}
 
 export interface RedirectPaymentProduct861SpecificInput {
@@ -2379,7 +2379,7 @@ export interface RedirectionData {
   variant?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface RefundBankMethodSpecificOutput extends RefundMethodSpecificOutput {}
 
 export interface RefundCardMethodSpecificOutput extends RefundMethodSpecificOutput {
@@ -2387,7 +2387,7 @@ export interface RefundCardMethodSpecificOutput extends RefundMethodSpecificOutp
   card?: CardEssentials | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface RefundCashMethodSpecificOutput extends RefundMethodSpecificOutput {}
 
 export interface RefundCustomer {
@@ -2397,7 +2397,7 @@ export interface RefundCustomer {
   fiscalNumber?: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface RefundEInvoiceMethodSpecificOutput extends RefundMethodSpecificOutput {}
 
 export interface RefundEWalletMethodSpecificOutput extends RefundMethodSpecificOutput {
@@ -2455,7 +2455,7 @@ export interface RefundRequest {
   refundReferences?: RefundReferences | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface RefundResponse extends RefundResult {}
 
 export interface RefundResult extends AbstractOrderStatus {
@@ -2646,7 +2646,7 @@ export interface ThreeDSecure extends AbstractThreeDSecure {
   redirectionData?: RedirectionData | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ThreeDSecureBase extends AbstractThreeDSecure {}
 
 export interface ThreeDSecureData {

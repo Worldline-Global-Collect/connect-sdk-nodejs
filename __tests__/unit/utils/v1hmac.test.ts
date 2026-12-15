@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { getV1HMACSignature } from "../../../src/utils/authentication";
 
 /**

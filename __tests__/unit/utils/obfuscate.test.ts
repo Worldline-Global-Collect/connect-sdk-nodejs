@@ -1,6 +1,5 @@
-import each from "jest-each";
+import { beforeEach, describe, expect, test } from "vitest";
 import * as http from "http";
-import * as _ from "lodash";
 import * as obfuscate from "../../../src/utils/obfuscate";
 import { ObfuscationRule, SdkContext } from "../../../src/model";
 import { newSdkContext } from "../../../src/utils/context";
@@ -88,7 +87,7 @@ describe("obfuscate.getObfuscated", () => {
     expected.cardPaymentMethodSpecificInput.card.cardNumber = "123456******3456";
     expected.cardPaymentMethodSpecificInput.card.expiryDate = "**20";
 
-    const obfuscationRule: ObfuscationRule = value => value.substring(0, 6) + _.padStart("", 6, "*") + value.substring(12);
+    const obfuscationRule: ObfuscationRule = value => value.substring(0, 6) + "".padStart(6, "*") + value.substring(12);
     sdkContext.getObfuscationRules().cardNumber = obfuscationRule;
 
     expect(obfuscate.getObfuscated(body, sdkContext)).toBe(JSON.stringify(expected, null, 2));
@@ -180,7 +179,7 @@ describe("obfuscate.getObfuscated", () => {
     ["content-type", "application/json", "application/json"],
     ["CONTENT-TYPE", "application/json", "application/json"]
   ];
-  each(headersTestData).test("when the header is '%s'", (name, originalValue, expectedObfuscatedValue) => {
+  test.each(headersTestData)("when the header is '%s'", (name, originalValue, expectedObfuscatedValue) => {
     const headers: http.IncomingHttpHeaders = {};
     headers[name] = originalValue;
     headers["content-length"] = "5";
@@ -208,7 +207,7 @@ describe("obfuscate.getObfuscated", () => {
     ["content-type", "application/json", "****************"],
     ["CONTENT-TYPE", "application/json", "****************"]
   ];
-  each(customHeadersTestData).test("when the header is '%s'", (name, originalValue, expectedObfuscatedValue) => {
+  test.each(customHeadersTestData)("when the header is '%s'", (name, originalValue, expectedObfuscatedValue) => {
     const headers: http.IncomingHttpHeaders = {};
     headers[name] = originalValue;
     headers["content-length"] = "5";

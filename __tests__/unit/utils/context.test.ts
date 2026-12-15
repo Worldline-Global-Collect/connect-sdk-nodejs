@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { Configuration } from "../../../src/model";
 import { newSdkContext } from "../../../src/utils/context";
 
@@ -12,7 +13,7 @@ describe("context.integrator", () => {
       secretApiKey: "def",
       integrator: ""
     };
-    expect(() => newSdkContext(configuration)).toThrowError("integrator is required");
+    expect(() => newSdkContext(configuration)).toThrow("integrator is required");
   });
 
   test("can be set", () => {
@@ -45,7 +46,7 @@ describe("context.shoppingCartExtension", () => {
         version
       }
     };
-    expect(() => newSdkContext(configuration)).toThrowError(
+    expect(() => newSdkContext(configuration)).toThrow(
       "shoppingCartExtension is missing a required property (creator / name / version). Your shoppingCartExtension: " + JSON.stringify(configuration.shoppingCartExtension)
     );
   });

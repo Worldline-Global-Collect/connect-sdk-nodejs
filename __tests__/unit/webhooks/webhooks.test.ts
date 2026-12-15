@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import { beforeAll, beforeEach, describe, expect, test } from "vitest";
 
 const validBody = `{
   "apiVersion": "v1",
@@ -68,10 +68,8 @@ const validSignature = "2S7doBj/GnJnacIjSJzr5fxGM5xmfQyFAwxv1I53ZEk=";
 const keyId = "dummy-key-id";
 const secretKey = "hello+world";
 
-import * as connectSdk from "../../../src";
+import { webhooks } from "../../../src";
 import { WebhooksHelper } from "../../../src/v1/model/webhooks";
-
-const webhooks = connectSdk.webhooks;
 
 /**
  * @group unit:webhooks

@@ -1,17 +1,23 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
-import each from "jest-each";
-import * as nock from "nock";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import nock from "nock";
 import { Readable } from "stream";
 import { SdkBinaryErrorResponse, SdkBinarySuccessResponse, SdkContext } from "../../../src/model";
 import * as communicator from "../../../src/utils/communicator";
 import { newSdkContext } from "../../../src/utils/context";
 
+async function readAll(body: Readable): Promise<string> {
+  let content = "";
+  for await (const chunk of body) {
+    content += chunk;
+  }
+  return content;
+}
+
 /**
  * @group unit:communicator
  */
 describe("communicator", () => {
-  const testData = [
+  const testData: [number, boolean][] = [
     [200, true],
     [404, false],
     [500, false]
@@ -29,8 +35,13 @@ describe("communicator", () => {
       integrator: "dummy"
     });
   });
+  afterAll(() => {
+    // nock patches the http modules of the process, which are shared by all test files running in the same worker
+    nock.cleanAll();
+    nock.restore();
+  });
 
-  each(testData).test("with JSON response with status %d", async (status, isSuccess) => {
+  test.each(testData)("with JSON response with status %d", async (status, isSuccess) => {
     nock("http://test").get("/json").reply(status, {
       id: 1
     });
@@ -49,44 +60,33 @@ describe("communicator", () => {
   });
 
   describe("with JSON response requested as binary response", () => {
-    test("with status 200", done => {
+    test("with status 200", async () => {
       nock("http://test").get("/json").reply(200, {
         id: 1
       });
 
-      communicator
-        .json(
-          {
-            method: "GET",
-            modulePath: "/json",
-            expectBinaryResponse: true
-          },
-          sdkContext
-        )
-        .then(response => {
-          expect(response.status).toBe(200);
-          expect(response.body).toBeInstanceOf(Readable);
-          expect(response.isSuccess).toBe(true);
-          expect(response).toHaveProperty("file");
-          const file = (response as SdkBinarySuccessResponse | SdkBinaryErrorResponse).file;
-          expect(file.contentType).toBe("application/json");
-          expect(file.filename).toBeNull();
+      const response = await communicator.json(
+        {
+          method: "GET",
+          modulePath: "/json",
+          expectBinaryResponse: true
+        },
+        sdkContext
+      );
 
-          const body = response.body as Readable;
-          let content = "";
-          body.on("data", chunk => {
-            content += chunk;
-          });
-          body.on("end", () => {
-            const jsonBody = JSON.parse(content);
-            expect(jsonBody).toHaveProperty("id", 1);
+      expect(response.status).toBe(200);
+      expect(response.body).toBeInstanceOf(Readable);
+      expect(response.isSuccess).toBe(true);
+      expect(response).toHaveProperty("file");
+      const file = (response as SdkBinarySuccessResponse | SdkBinaryErrorResponse).file;
+      expect(file.contentType).toBe("application/json");
+      expect(file.filename).toBeNull();
 
-            done();
-          });
-        });
+      const jsonBody = JSON.parse(await readAll(response.body as Readable));
+      expect(jsonBody).toHaveProperty("id", 1);
     });
 
-    each(testData.slice(1)).test("with status %d", async (status, isSuccess) => {
+    test.each(testData.slice(1))("with status %d", async (status, isSuccess) => {
       nock("http://test").get("/json").reply(status, {
         id: 1
       });
@@ -105,8 +105,8 @@ describe("communicator", () => {
     });
   });
 
-  each(testData).describe("with binary response with status %d", (status, isSuccess) => {
-    test("with full headers", done => {
+  describe.each(testData)("with binary response with status %d", (status, isSuccess) => {
+    test("with full headers", async () => {
       const responseBody = "Test response";
       const contentLength = responseBody.length;
       const contentType = "application/octet-stream";
@@ -120,38 +120,26 @@ describe("communicator", () => {
           "Content-Disposition": `attachment; filename="${filename}"`
         });
 
-      communicator
-        .json(
-          {
-            method: "GET",
-            modulePath: "/binary"
-          },
-          sdkContext
-        )
-        .then(response => {
-          expect(response.status).toBe(status);
-          expect(response.body).toBeInstanceOf(Readable);
-          expect(response.isSuccess).toBe(isSuccess);
-          expect(response).toHaveProperty("file");
-          const file = (response as SdkBinarySuccessResponse | SdkBinaryErrorResponse).file;
-          expect(file.contentType).toBe(contentType);
-          expect(file.contentLength).toBe(contentLength);
-          expect(file.filename).toBe(filename);
+      const response = await communicator.json(
+        {
+          method: "GET",
+          modulePath: "/binary"
+        },
+        sdkContext
+      );
+      expect(response.status).toBe(status);
+      expect(response.body).toBeInstanceOf(Readable);
+      expect(response.isSuccess).toBe(isSuccess);
+      expect(response).toHaveProperty("file");
+      const file = (response as SdkBinarySuccessResponse | SdkBinaryErrorResponse).file;
+      expect(file.contentType).toBe(contentType);
+      expect(file.contentLength).toBe(contentLength);
+      expect(file.filename).toBe(filename);
 
-          const body = response.body as Readable;
-          let content = "";
-          body.on("data", chunk => {
-            content += chunk;
-          });
-          body.on("end", () => {
-            expect(content).toBe(responseBody);
-
-            done();
-          });
-        });
+      expect(await readAll(response.body as Readable)).toBe(responseBody);
     });
 
-    test("with minimal headers", done => {
+    test("with minimal headers", async () => {
       const responseBody = "Test response";
       const contentType = "application/octet-stream";
 
@@ -159,34 +147,22 @@ describe("communicator", () => {
         "Content-Type": contentType
       });
 
-      communicator
-        .json(
-          {
-            method: "GET",
-            modulePath: "/binary"
-          },
-          sdkContext
-        )
-        .then(response => {
-          expect(response.status).toBe(status);
-          expect(response.body).toBeInstanceOf(Readable);
-          expect(response.isSuccess).toBe(isSuccess);
-          const file = (response as SdkBinarySuccessResponse | SdkBinaryErrorResponse).file;
-          expect(file.contentType).toBe(contentType);
-          expect(file.contentLength).toBeNull();
-          expect(file.filename).toBeNull();
+      const response = await communicator.json(
+        {
+          method: "GET",
+          modulePath: "/binary"
+        },
+        sdkContext
+      );
+      expect(response.status).toBe(status);
+      expect(response.body).toBeInstanceOf(Readable);
+      expect(response.isSuccess).toBe(isSuccess);
+      const file = (response as SdkBinarySuccessResponse | SdkBinaryErrorResponse).file;
+      expect(file.contentType).toBe(contentType);
+      expect(file.contentLength).toBeNull();
+      expect(file.filename).toBeNull();
 
-          const body = response.body as Readable;
-          let content = "";
-          body.on("data", chunk => {
-            content += chunk;
-          });
-          body.on("end", () => {
-            expect(content).toBe(responseBody);
-
-            done();
-          });
-        });
+      expect(await readAll(response.body as Readable)).toBe(responseBody);
     });
   });
 

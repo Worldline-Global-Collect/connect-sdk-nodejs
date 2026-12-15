@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { assertSuccess } from "../../../src";
 import client, { config } from "../init";
 

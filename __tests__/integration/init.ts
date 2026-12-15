@@ -1,9 +1,7 @@
 import * as connectSdk from "../../src";
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 export const config = require("../config.json");
-
-jest.setTimeout(60 * 1000);
 
 const client = connectSdk.init({
   host: config.apiEndpoint.host,

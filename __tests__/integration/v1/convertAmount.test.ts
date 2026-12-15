@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
+import { describe, expect, test } from "vitest";
 import { assertSuccess } from "../../../src";
 import client, { config } from "../init";
 

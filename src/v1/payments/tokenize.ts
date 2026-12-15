@@ -7,7 +7,7 @@ import { json } from "../../utils/communicator";
 import { PaymentContext, SdkContext, SdkResponse } from "../../model";
 import { CreateTokenResponse, ErrorResponse, TokenizePaymentRequest } from "../model/domain";
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const requestSchema = require("../../../schemas/v1/TokenizePaymentRequest.json");
 
 export function tokenize(

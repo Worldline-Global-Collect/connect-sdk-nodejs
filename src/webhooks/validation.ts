@@ -1,5 +1,5 @@
 import * as crypto from "crypto";
-import * as compare from "secure-compare";
+import compare from "secure-compare";
 import { RequestHeaders, SecretKeyStore, SignatureValidator } from "../model/webhooks";
 
 function getHeaderValue(requestHeaders: RequestHeaders, headerName: string): string {

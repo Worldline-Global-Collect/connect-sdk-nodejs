@@ -2,8 +2,6 @@
  * This file was auto-generated from the API references found at
  * https://apireference.connect.worldline-solutions.com/
  */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 import { InMemorySecretKeyStore, SecretKeyNotAvailableError } from "../model/webhooks";
 import { v1WebhooksFactory } from "../v1/webhooks";
 

@@ -1,11 +1,10 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
+import { describe, expect, test } from "vitest";
 import { Readable } from "stream";
 import { URL } from "url";
 import * as communicator from "../../src/utils/communicator";
 import { newSdkContext } from "../../src/utils/context";
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const config = require("../config.json");
 
 const httpBinUrl = new URL(config.httpBinUrl || "http://httpbin.org");
@@ -21,8 +20,6 @@ const sdkContext = newSdkContext({
   secretApiKey: config.secretApiKey,
   integrator: "Integration tests"
 });
-
-jest.setTimeout(60 * 1000);
 
 function toReadable(str: string): Readable {
   const result = new Readable();
